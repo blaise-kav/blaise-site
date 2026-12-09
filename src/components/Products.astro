@@ -1,0 +1,43 @@
+---
+import { inline } from '../lib/inline';
+import { products } from '../data/site';
+// Logos are inlined as data URIs so every page is one self-contained file.
+const src = (f: string) => inline('logos/' + f);
+---
+<div class="prods">
+  {products.map(p => (
+    <a class="prod" href={p.url}>
+      <div class="logo-tile"><img src={src(p.logo)} alt={`${p.name} logo`} width="227" height="48" /></div>
+      <div class="prod-body">
+        <div class="prod-top"><h3>{p.name}</h3><span class="live"><i></i>Live</span></div>
+        <p class="kind">{p.kind}, {p.year}</p>
+        <p class="prod-line">{p.line}</p>
+        <p class="prod-text">{p.text}</p>
+        <ul class="ptags">{p.tags.map(t => <li>{t}</li>)}</ul>
+        <span class="visit">{p.host} <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  ))}
+</div>
+<style>
+.prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.prod{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s}
+.prod:hover{transform:translateY(-4px);border-color:var(--ink)}
+.logo-tile{background:#17274d;aspect-ratio:16/8;display:grid;place-items:center;position:relative;overflow:hidden}
+.logo-tile::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3bffdd33,transparent 65%);transition:transform .6s}
+.prod:hover .logo-tile::before{transform:scale(1.25)}
+.logo-tile img{position:relative;width:min(62%,280px);height:auto}
+.prod-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.prod h3{margin:0;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;font-weight:800}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#22c55e 14%,transparent);color:light-dark(#15803d,#4ade80)}
+.live i{width:7px;height:7px;border-radius:50%;background:#22c55e}
+.kind{margin:-4px 0 4px;font-size:14px;color:var(--acc);font-weight:600}
+.prod-line{margin:0;font-size:18px;font-weight:500}
+.prod-text{margin:0;color:var(--mute);font-size:15px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 0;padding:0}
+.ptags li{padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}
+.visit{margin-top:auto;padding-top:14px;font-weight:600;color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.prod,.logo-tile::before{transition:none}.prod:hover{transform:none}}
+@media (max-width:760px){.prods{grid-template-columns:1fr}}
+</style>

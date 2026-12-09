@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Rows from '../components/Rows.astro';
+import Products from '../components/Products.astro';
+import { site, projects } from '../data/site';
+---
+<Base page="projects" title={`Projects · ${site.name}`} description="Projects across customer care and product.">
+  <section class="wrap page-top">
+    <p class="kicker">Projects</p>
+    <h1 class="display">Products and projects I've <em>shipped</em>.</h1>
+    <p class="lede">Two WordPress products I've built, plus client care work for agencies and hosts.</p>
+  </section>
+  <section class="wrap sec">
+    <h2 class="h2">Products I've built</h2>
+    <Products />
+  </section>
+  <section class="wrap sec">
+    <h2 class="h2">Care projects</h2>
+    <Rows detail />
+  </section>
+</Base>
+<style>
+.sec{padding-bottom:clamp(40px,6vw,72px)}
+.h2{margin:0 0 24px;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.04em;font-weight:600;line-height:1.05}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 15px 'Inter Tight',sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:14px}
+:global([data-area][hidden]){display:none!important}
+</style>
