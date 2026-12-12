@@ -2,12 +2,12 @@
 import { projects } from '../data/site';
 interface Props { limit?: number; detail?: boolean }
 const { limit, detail = false } = Astro.props;
-const colors = ['#3bffdd', '#284282', '#e5edff', '#5b7bd5'];
+const colors = ['#3bffdd', '#5b7bd5', '#e5edff', '#284282'];
 const list = projects.slice(0, limit ?? projects.length);
 ---
 <ul class="rows">
   {list.map((p, i) => (
-    <li style={`--c:${colors[i % colors.length]}`} data-area={p.area}>
+    <li class="row card" style={`--c:${colors[i % colors.length]}`} data-area={p.area} data-reveal>
       <span class="sw" aria-hidden="true"></span>
       <div>
         <h3>{p.title}</h3>
@@ -16,10 +16,11 @@ const list = projects.slice(0, limit ?? projects.length);
       </div>
       <span class="area">{p.area}</span>
       <span class="yr">{p.year}</span>
+      <span class="go" aria-hidden="true">→</span>
     </li>
   ))}
 </ul>
 <style>
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 0;padding:0}
-.tags li{display:block;padding:3px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}
+.tags li{display:block;padding:3px 12px;border:1px solid var(--line2);border-radius:999px;font-size:13px;color:var(--mute);background:#ffffff05}
 </style>

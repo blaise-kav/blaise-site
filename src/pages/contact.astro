@@ -11,7 +11,7 @@ const topics = ['Customer care', 'Product', 'Mentoring', 'Speaking', 'Something 
   </section>
 
   <section class="wrap split">
-    <div class="info">
+    <div class="info card" data-reveal>
       <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
       <button type="button" class="btn ghost" data-copy={site.email}>Copy address</button>
       <dl>
@@ -21,7 +21,7 @@ const topics = ['Customer care', 'Product', 'Mentoring', 'Speaking', 'Something 
       </dl>
     </div>
 
-    <form id="contact-form" class="form">
+    <form id="contact-form" class="form card" data-reveal>
       <div class="two">
         <label>Name<input id="f-name" name="name" required autocomplete="name" /></label>
         <label>Email<input id="f-email" name="from" type="email" required autocomplete="email" /></label>
@@ -40,10 +40,12 @@ const topics = ['Customer care', 'Product', 'Mentoring', 'Speaking', 'Something 
 </Base>
 
 <style>
-.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(40px,6vw,72px)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
+.info{padding:clamp(24px,3.4vw,40px);background:radial-gradient(90% 80% at 0% 0%,#3bffdd1a,transparent 60%),radial-gradient(90% 80% at 100% 100%,#28428280,transparent 60%),#0a0f1f}
+.form{padding:clamp(24px,3.4vw,40px)}
 .mail{display:block;font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.1;overflow-wrap:anywhere;margin-bottom:20px;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 4px no-repeat;transition:background-size .5s;width:fit-content}
 .mail:hover{background-size:100% 4px}
-dl{margin:40px 0 0}
+dl{margin:32px 0 0}
 dl div{padding:14px 0;border-top:1px solid var(--line)}
 dt{font-size:14px;color:var(--mute)}
 dd{margin:4px 0 0;font-weight:500}
@@ -52,16 +54,18 @@ dd{margin:4px 0 0;font-weight:500}
 .form{display:grid;gap:22px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:grid;gap:8px;font-size:15px;font-weight:500}
-input,textarea{font:17px 'Inter Tight',sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:12px 0;width:100%;transition:border-color .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+input,textarea{font:17px 'Inter Tight',sans-serif;color:var(--ink);background:#ffffff08;border:1px solid var(--line2);border-radius:14px;padding:13px 16px;width:100%;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--acc);background:#ffffff0d;box-shadow:0 0 0 4px #3bffdd22}
+input::placeholder,textarea::placeholder{color:#737373}
 textarea{resize:vertical;min-height:140px}
 fieldset{border:0;margin:0;padding:0}
 legend{font-size:15px;font-weight:500;margin-bottom:10px;padding:0}
 .topics{display:flex;flex-wrap:wrap;gap:8px}
 .topic{display:block}
 .topic input{position:absolute;opacity:0;width:1px;height:1px}
-.topic span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500}
-.topic input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.topic span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;cursor:pointer;font-weight:500;background:#ffffff05;transition:background .2s,border-color .2s,color .2s}
+.topic span:hover{border-color:#3bffdd66}
+.topic input:checked+span{background:var(--mint);color:var(--navy);border-color:var(--mint)}
 .topic input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 .form .btn{justify-self:start}
 .done{margin:0;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
