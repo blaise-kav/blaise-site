@@ -14,13 +14,13 @@ export const site = {
   about: [
     "I'm Blaise, Head of Care and VP of Products, based in Nairobi. I sit where customer conversations and product decisions meet, and I care a lot about closing the gap between the two.", // sample
     'I came up through customer support, so I still read tickets every week. It keeps the roadmap honest and reminds me who we are building for.', // sample
-    "Away from work I'm usually outdoors, cooking for too many people or deep in a good book.", // sample
+    "Away from work I'm usually following motorsport and football, out on an adventure, or watching a good movie.",
   ],
   facts: [
     { k: 'Role', v: 'Head of Care & VP of Products' },
     { k: 'Based in', v: 'Nairobi, Kenya' },
     { k: 'Leads', v: 'Customer care and product teams' },
-    { k: 'Off screen', v: 'Hiking, cooking, reading' }, // sample
+    { k: 'Off screen', v: 'Motorsport, football, adventure, movies' },
   ],
   now: [
     'Joining support themes into the product backlog',
