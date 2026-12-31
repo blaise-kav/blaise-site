@@ -30,18 +30,18 @@ jobs:
           npm ci
           npm run build
         env:
-          SITE_URL: https://blaise.aiviny.com
+          SITE_URL: https://blaise.seahawkdirect.com
 
       - name: Pack the website
         run: tar -czf "$RUNNER_TEMP/site.tar.gz" -C dist .
 
       - name: Publish, and wait until it is live
         env:
-          SITE_KEY: ${{ secrets.SITE_KEY }}
-          PUBLISH_URL: https://app.airpanel.net/api/v1/sites/st_vqkbmfypkte3mlx2/deployments
+          SITE_KEY: ${{ secrets.SITE_KEY_SHD }}
+          PUBLISH_URL: https://app.airpanel.net/api/v1/sites/st_47gckbxjszkm7l45/deployments
         run: |
           SITE_KEY=$(printf '%s' "$SITE_KEY" | tr -d '[:space:]')
-          if [ -z "$SITE_KEY" ]; then echo "Add the site key to this repository as a secret named SITE_KEY."; exit 1; fi
+          if [ -z "$SITE_KEY" ]; then echo "Add the site key to this repository as a secret named SITE_KEY_SHD."; exit 1; fi
           said() { printf '%s' "$1" | jq -r "$2" 2>/dev/null || printf '%s' "$1"; }
           sent=$(curl -sS --fail-with-body -X POST "$PUBLISH_URL" \
             -H "Authorization: Bearer $SITE_KEY" -H "Content-Type: application/gzip" \
